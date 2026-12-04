@@ -19,6 +19,18 @@ Shader "GZtoon/Preview/Hair"
         _AoStrength("AO 强度 / Occlusion Strength", Range(0,1)) = 1
         _specTermIntensity("GGX 高光强度 / Specular Strength", Range(0,2)) = 1
         [HDR] _Color3("GGX 高光颜色 / Specular Tint", Color) = (1,1,1,1)
+        [NoScaleOffset] _GZSpecularMask("主高光遮罩 / Specular Mask", 2D) = "white" {}
+        [NoScaleOffset] _GZSpecularRamp("主高光 Ramp / Specular Ramp", 2D) = "white" {}
+        _GZSpecularRampStrength("高光 Ramp 强度 / Specular Ramp Strength", Range(0,1)) = 0
+        _GZSheenStrength("布料副高光强度 / Fabric Sheen Strength", Range(0,1)) = 0
+        [HDR] _GZSheenColor("布料副高光颜色 / Fabric Sheen Tint", Color) = (1,1,1,1)
+        _GZSheenRoughness("布料副高光粗糙度 / Fabric Sheen Roughness", Range(0.05,1)) = 0.5
+        [NoScaleOffset] _GZSheenMask("布料副高光遮罩 / Fabric Sheen Mask", 2D) = "white" {}
+        [NoScaleOffset] _GZMatCapTex("MatCap 贴图 / MatCap Texture", 2D) = "black" {}
+        [HDR] _GZMatCapTint("MatCap 颜色 / MatCap Tint", Color) = (1,1,1,1)
+        _GZMatCapStrength("MatCap 叠加强度 / MatCap Strength", Range(0,4)) = 0
+        _GZMatCapScale("MatCap 投影缩放 / MatCap Projection Scale", Range(0,2)) = 1
+        [NoScaleOffset] _GZMatCapMask("MatCap 遮罩 / MatCap Mask", 2D) = "white" {}
         _NOLRemapStart("漫反射起点 / Diffuse Start", Range(0,1)) = 0.5
         _NOLRampEnd("漫反射终点 / Diffuse End", Range(0,1)) = 1
         [HDR] _PBRShadowColor("非 Ramp 阴影颜色 / Non-Ramp Shadow", Color) = (0.12,0.12,0.14,1)
@@ -64,7 +76,7 @@ Shader "GZtoon/Preview/Hair"
         _FaceFrontDirWS("头部前向 / Head Forward", Vector) = (0,0,1,0)
         _FaceRightDirWS("头部右向 / Head Right", Vector) = (1,0,0,0)
         _FaceUpDirWS("头部向上 / Head Up", Vector) = (0,1,0,0)
-        [ToggleUI] _GZHairUVHighlightEnabled("启用 UV 高光 / UV Highlight", Float) = 1
+        [ToggleUI] _GZHairUVHighlightEnabled("使用头发 UV 遮罩 / Use Hair UV Mask", Float) = 0
         _SpecMask("高光遮罩 / Highlight Mask", 2D) = "black" {}
         _SpecMaskRGBA("高光通道 / RGBA Channel", Vector) = (1,0,0,0)
         [ToggleUI] _InvertSpecMask("反转高光 / Invert Highlight", Float) = 0
@@ -73,8 +85,6 @@ Shader "GZtoon/Preview/Hair"
         _SpecMask_STUV("UV 控制图（RG 缩放 BA 偏移）/ Control", 2D) = "white" {}
         _AnisotropicSize("视角位移 / View Shift", Range(-1,1)) = 0.1
         _AnisotropicOffset("高光偏移 / Highlight Offset", Range(-1,1)) = 0
-        _AnisotropicRange1("高光强度 / Highlight Strength", Range(0,8)) = 1
-        [HDR] _HairHighlightColor("高光颜色 / Highlight Color", Color) = (0.5,0.45,0.35,1)
         [ToggleUI] _GZOutlinePassEnabled("启用描边 / Enable Outline", Float) = 1
         _Thickness1("描边宽度（世界单位）/ Width", Range(0,0.05)) = 0.0075
         _Color1189("描边颜色 / Outline Color", Color) = (0.025,0.025,0.04,1)
@@ -172,6 +182,16 @@ Shader "GZtoon/Preview/Hair"
             #include "PreviewAuxiliary.hlsl"
             ENDHLSL
         }
+        Pass
+        {
+            Name "MotionVectors"
+            Tags { "LightMode"="MotionVectors" }
+            ColorMask RG
+            HLSLPROGRAM
+            #include_with_pragmas "PreviewMotionVectors.hlsl"
+            ENDHLSL
+        }
+
     }
     CustomEditor "GZToon.Preview.Editor.PreviewShaderGUI"
     Fallback Off

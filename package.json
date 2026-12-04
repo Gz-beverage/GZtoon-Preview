@@ -1,11 +1,11 @@
 {
   "name": "com.gztoon.preview",
-  "version": "0.1.0-preview.1",
-  "displayName": "GZtoon Preview",
-  "description": "URP character shading with a complete diffuse Ramp, basic PBR, face SDF, UV hair highlights, outlines and native post-processing presets.",
-  "unity": "6000.3",
+  "version": "0.1.0-preview.2",
+  "displayName": "GZtoon Basic",
+  "description": "URP character shading with four profiles, single GGX and fabric sheen, view-space MatCap, diffuse and specular ramps, and native post-processing presets.",
+  "unity": "6000.6",
   "dependencies": {
-    "com.unity.render-pipelines.universal": "17.3.0"
+    "com.unity.render-pipelines.universal": "17.6.0"
   },
   "author": { "name": "GZtoon" },
   "documentationUrl": "https://github.com/Gz-beverage/GZtoon-Preview#readme",

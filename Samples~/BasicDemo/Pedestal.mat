@@ -93,7 +93,7 @@ Material:
     - _GZDiffuseRampRowMapEnabled: 0
     - _GZFaceSDFMirrorUV: 0
     - _GZHairUVControlEnabled: 0
-    - _GZHairUVHighlightEnabled: 1
+    - _GZHairUVHighlightEnabled: 0
     - _GZOutlinePassEnabled: 1
     - _GZShadingGradeMapEnabled: 0
     - _Indirectdiffusereflectionintensity: 1

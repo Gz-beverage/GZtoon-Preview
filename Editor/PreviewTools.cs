@@ -11,6 +11,7 @@ namespace GZToon.Preview.Editor
     {
         public static string PackageRoot => UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(PreviewTools).Assembly)?.assetPath ?? "Packages/com.gztoon.preview";
         public static Texture LoadDefaultRamp() => AssetDatabase.LoadAssetAtPath<Texture2D>(PackageRoot + "/Textures/DefaultRamp.png");
+        public static Texture LoadSpecularRamp() => AssetDatabase.LoadAssetAtPath<Texture2D>(PackageRoot + "/Textures/SpecularRamp.png");
 
         [MenuItem("Assets/Create/GZtoon Preview/Base Material", false, 310)]
         static void CreateBaseMaterial() => CreateMaterial("Base");
@@ -18,11 +19,14 @@ namespace GZToon.Preview.Editor
         static void CreateFaceMaterial() => CreateMaterial("Face");
         [MenuItem("Assets/Create/GZtoon Preview/Hair Material", false, 312)]
         static void CreateHairMaterial() => CreateMaterial("Hair");
+        [MenuItem("Assets/Create/GZtoon Preview/Eyes Material", false, 313)]
+        static void CreateEyesMaterial() => CreateMaterial("Eyes");
 
         static void CreateMaterial(string profile)
         {
             var material = new Material(Shader.Find("GZtoon/Preview/" + profile));
             material.SetTexture("_RampLightingTex", LoadDefaultRamp());
+            material.SetTexture("_GZSpecularRamp", LoadSpecularRamp());
             ProjectWindowUtil.CreateAsset(material, "GZtoon " + profile + ".mat");
         }
 

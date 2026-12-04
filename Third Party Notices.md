@@ -1,13 +1,7 @@
 # Third Party Notices
 
-GZtoon Preview depends on Unity Universal Render Pipeline 17.3.0 and Unity Render Pipelines Core through Unity Package Manager. Its shaders reference the installed Unity shader libraries and its C# code uses Unity's public rendering APIs.
+GZtoon Preview uses Unity Universal Render Pipeline 17.3 and Unity Render Pipelines Core through Unity Package Manager. Shaders use installed Unity shader libraries for the standard GGX and fabric sheen lighting functions. Unity packages are distributed by Unity under their applicable terms.
 
-Unity packages are distributed by Unity under their applicable license terms. The Unity Companion License is available at https://unity.com/legal/licenses/unity-companion-license.
+The GZtoon Preview source, procedural demo meshes, and generated Ramp textures are distributed under the repository MIT License. Copyright 2026 GZ007.
 
-The GZtoon Preview source, procedural sample meshes and generated sample textures are distributed under the repository MIT License. Copyright 2026 GZ007.
-
-## Character render images
-
-The website images `showcase-pose.jpg`, `showcase-full.jpg`, and `showcase-portrait.jpg` show GZtoon main-version rendering in Unity. The character 祀 is from Arknights: Endfield. Character IP belongs to Hypergryph and the model was created by 茶叶味香皂.
-
-These rendered images are displayed for personal, non-commercial presentation and exchange under the model author's stated usage terms. Character and model rights remain with their respective rights holders.
+The optional DLSS setup window opens a user-provided offline archive or the [UnityRHI project](https://github.com/Kuan-Mi/UnityDLSSNR). UnityRHI and NVIDIA runtime binaries are obtained separately under their respective terms. See the [NVIDIA RTX SDK license](https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt).

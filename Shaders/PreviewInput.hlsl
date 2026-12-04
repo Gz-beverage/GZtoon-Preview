@@ -23,12 +23,13 @@ float _GZCCRampEnabled, _GZCCRampExposure, _GZCCRampHue, _GZCCRampSaturation;
 float _GZCCRampContrast, _GZCCRampGamma;
 float4 _GZCCRampTint;
 float _Indirectdiffusereflectionintensity, _Indirectlightspecularintensity, _specTermIntensity;
-float4 _Color3, _EmissionColor;
+float4 _Color3, _EmissionColor, _GZSheenColor, _GZMatCapTint;
+float _GZSheenStrength, _GZSheenRoughness, _GZMatCapStrength, _GZMatCapScale, _GZSpecularRampStrength;
 float4 _AoMask4, _Vector4, _FaceFrontDirWS, _FaceRightDirWS, _FaceUpDirWS;
 float _ShadowOffset, _ShadowOffset1, _GZFaceSDFMirrorUV;
-float4 _SpecMaskRGBA, _HairHighlightUVST, _HairHighlightColor;
+float4 _SpecMaskRGBA, _HairHighlightUVST;
 float _GZHairUVHighlightEnabled, _GZHairUVControlEnabled, _InvertSpecMask;
-float _AnisotropicSize, _AnisotropicOffset, _AnisotropicRange1;
+float _AnisotropicSize, _AnisotropicOffset;
 float _GZOutlinePassEnabled, _Thickness1;
 float4 _Color1189;
 CBUFFER_END
@@ -45,6 +46,11 @@ TEXTURE2D(_ShadingGradeMap); SAMPLER(sampler_ShadingGradeMap);
 TEXTURE2D(_faceSDF);
 TEXTURE2D(_SpecMask); SAMPLER(sampler_SpecMask);
 TEXTURE2D(_SpecMask_STUV);
+TEXTURE2D(_GZSpecularMask);
+TEXTURE2D(_GZSpecularRamp);
+TEXTURE2D(_GZSheenMask);
+TEXTURE2D(_GZMatCapTex);
+TEXTURE2D(_GZMatCapMask);
 
 float4 PreviewBase(float2 uv)
 {

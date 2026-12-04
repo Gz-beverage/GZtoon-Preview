@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.1.0-preview.2
+
+- 基础版提供 Base、Face、Hair、Eyes 四个材质入口。
+- 固定一层 URP GGX 主高光和一种可选的布料 Sheen。
+- 新增视空间 MatCap 和主高光 Ramp。随包贴图仅包含两张 Ramp。
+- 提供 Portable DLSS 离线安装入口；默认管线沿用 URP 原生后处理。
+
 ## 0.1.0-preview.1
 
 - 提供 Base、Face、Hair 三个入口与共用光照实现。

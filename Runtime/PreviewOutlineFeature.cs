@@ -43,14 +43,6 @@ namespace GZToon.Preview
                 }
             }
 
-#pragma warning disable CS0618, CS0672
-            public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
-            {
-                var drawing = CreateDrawingSettings(Tag, ref renderingData, renderingData.cameraData.defaultOpaqueSortFlags);
-                var filtering = new FilteringSettings(RenderQueueRange.opaque, renderingData.cameraData.camera.cullingMask);
-                context.DrawRenderers(renderingData.cullResults, ref drawing, ref filtering);
-            }
-#pragma warning restore CS0618, CS0672
         }
     }
 }

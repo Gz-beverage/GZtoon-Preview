@@ -1,6 +1,7 @@
 #ifndef GZ_PREVIEW_FORWARD_INCLUDED
 #define GZ_PREVIEW_FORWARD_INCLUDED
 #include "PreviewInput.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/BSDF.hlsl"
 
 struct Attributes
 {
@@ -45,7 +46,7 @@ struct PreviewSurface
     BRDFData brdf;
     float3 normalWS, viewWS;
     float2 uv;
-    float ao, rampY, rampMask, grade, noiseOffset, hairHighlight;
+    float ao, rampY, rampMask, grade, noiseOffset, specularMask, sheenWeight;
 };
 
 PreviewSurface PreviewBuildSurface(Varyings input, float3 albedo)
@@ -60,6 +61,10 @@ PreviewSurface PreviewBuildSurface(Varyings input, float3 albedo)
     surface.normalWS = NormalizeNormalPerPixel(TransformTangentToWorld(normalTS, float3x3(tangent, bitangent, normal)));
     surface.viewWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
     surface.uv = input.uv;
+    if (_specTermIntensity > 0.0)
+        surface.specularMask = SAMPLE_TEXTURE2D(_GZSpecularMask, sampler_LinearClamp, surface.uv).r;
+    if (_GZSheenStrength > 0.0)
+        surface.sheenWeight = _GZSheenStrength * SAMPLE_TEXTURE2D(_GZSheenMask, sampler_LinearClamp, surface.uv).r;
     float roughness = saturate(PreviewChannel(SAMPLE_TEXTURE2D(_RoughnessTex, sampler_RoughnessTex, uv), _RoughnessMask) * _Smoothness2);
     float metallic = saturate(PreviewChannel(SAMPLE_TEXTURE2D(_RoughnessTex1, sampler_RoughnessTex1, uv), _metallicMack) * _metallic);
     surface.ao = lerp(1.0, PreviewChannel(SAMPLE_TEXTURE2D(_RoughnessTex2, sampler_RoughnessTex2, uv), _AoMask), saturate(_AoStrength));
@@ -91,7 +96,7 @@ PreviewSurface PreviewBuildSurface(Varyings input, float3 albedo)
             * _ShadingGradeMapApplyRange + _ShadingGradeMapMidPointOffset;
     }
 #if defined(GZ_PREVIEW_HAIR)
-    if (_GZHairUVHighlightEnabled > 0.5)
+    if (_GZHairUVHighlightEnabled > 0.5 && surface.specularMask > 0.0)
     {
         float2 highlightUV = input.uv + float2(0, -dot(surface.viewWS, SafeNormalize(_FaceUpDirWS.xyz)) * _AnisotropicSize + _AnisotropicOffset);
         highlightUV = highlightUV * _HairHighlightUVST.xy + _HairHighlightUVST.zw;
@@ -101,7 +106,7 @@ PreviewSurface PreviewBuildSurface(Varyings input, float3 albedo)
             highlightUV = highlightUV * control.rg + control.ba;
         }
         float mask = PreviewChannel(SAMPLE_TEXTURE2D(_SpecMask, sampler_SpecMask, highlightUV), _SpecMaskRGBA);
-        surface.hairHighlight = lerp(mask, 1.0 - mask, saturate(_InvertSpecMask));
+        surface.specularMask *= lerp(mask, 1.0 - mask, saturate(_InvertSpecMask));
     }
 #endif
     return surface;
@@ -125,11 +130,29 @@ float3 PreviewEvaluateLight(PreviewSurface surface, Light light)
         diffuseColor = lerp(diffuseColor, PreviewRampColorCorrection(ramp), surface.rampMask);
     }
     float3 diffuse = surface.brdf.diffuse * diffuseColor;
-    float3 specular = surface.brdf.specular * DirectBRDFSpecular(surface.brdf, surface.normalWS, direction, surface.viewWS)
-        * noL * light.shadowAttenuation * _specTermIntensity * _Color3.rgb;
-#if defined(GZ_PREVIEW_HAIR)
-    specular += surface.hairHighlight * _HairHighlightColor.rgb * _AnisotropicRange1 * noL * light.shadowAttenuation;
-#endif
+    float specularWeight = _specTermIntensity * surface.specularMask;
+    float3 specular = 0.0;
+    if (noL > 0.0 && (specularWeight > 0.0 || surface.sheenWeight > 0.0))
+    {
+        float3 halfway = SafeNormalize(direction + surface.viewWS);
+        float noH = saturate(dot(surface.normalWS, halfway));
+        if (specularWeight > 0.0)
+        {
+            float ggx = DirectBRDFSpecular(surface.brdf, surface.normalWS, direction, surface.viewWS);
+            float ramp = 1.0;
+            if (_GZSpecularRampStrength > 0.0)
+                ramp = lerp(1.0, SAMPLE_TEXTURE2D_LOD(_GZSpecularRamp, sampler_LinearClamp, float2(noH, 0.5), 0).r,
+                    _GZSpecularRampStrength);
+            specular = surface.brdf.specular * _Color3.rgb * (ggx * ramp * specularWeight);
+        }
+        if (surface.sheenWeight > 0.0)
+        {
+            float noV = max(saturate(dot(surface.normalWS, surface.viewWS)), 0.001);
+            float sheen = D_Charlie(noH, max(_GZSheenRoughness, 0.05)) * V_Ashikhmin(noL, noV);
+            specular += _GZSheenColor.rgb * (sheen * surface.sheenWeight);
+        }
+        specular *= noL * light.shadowAttenuation;
+    }
     return (diffuse + specular) * light.color * light.distanceAttenuation;
 }
 
@@ -166,6 +189,14 @@ half4 PreviewFragment(Varyings input) : SV_Target
         surface.brdf.perceptualRoughness, surface.ao, inputData.normalizedScreenSpaceUV) * _Indirectlightspecularintensity;
     color += EnvironmentBRDF(surface.brdf, indirectDiffuse, indirectSpecular,
         Pow4(1.0 - saturate(dot(surface.normalWS, surface.viewWS))));
+    if (_GZMatCapStrength > 0.0)
+    {
+        float2 viewNormal = TransformWorldToViewDir(surface.normalWS).xy;
+        float2 matCapUV = 0.5 + viewNormal * (_GZMatCapScale * 0.5);
+        float mask = SAMPLE_TEXTURE2D(_GZMatCapMask, sampler_LinearClamp, surface.uv).r;
+        float3 matCap = SAMPLE_TEXTURE2D(_GZMatCapTex, sampler_LinearClamp, matCapUV).rgb;
+        color += matCap * _GZMatCapTint.rgb * (_GZMatCapStrength * mask);
+    }
     color += _EmissionColor.rgb;
     return half4(MixFog(color, input.fog), 1);
 }

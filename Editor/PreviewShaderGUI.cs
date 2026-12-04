@@ -17,15 +17,16 @@ namespace GZToon.Preview.Editor
             var material = (Material)editor.target;
             EditorGUILayout.LabelField("GZtoon Preview", EditorStyles.boldLabel);
             EditorGUILayout.Space(3);
-            var names = new[] { "基础 / Base", "脸部 / Face", "头发 / Hair" };
+            var names = new[] { "基础 / Base", "脸部 / Face", "头发 / Hair", "眼睛 / Eyes" };
             int current = material.shader.name.EndsWith("Face", StringComparison.Ordinal) ? 1 :
-                material.shader.name.EndsWith("Hair", StringComparison.Ordinal) ? 2 : 0;
+                material.shader.name.EndsWith("Hair", StringComparison.Ordinal) ? 2 :
+                material.shader.name.EndsWith("Eyes", StringComparison.Ordinal) ? 3 : 0;
             EditorGUI.showMixedValue = editor.targets.Cast<Material>().Any(item => item.shader != material.shader);
             EditorGUI.BeginChangeCheck();
             int selected = EditorGUILayout.Popup("材质用途 / Profile", current, names);
             if (EditorGUI.EndChangeCheck())
             {
-                var shader = Shader.Find("GZtoon/Preview/" + new[] { "Base", "Face", "Hair" }[selected]);
+                var shader = Shader.Find("GZtoon/Preview/" + new[] { "Base", "Face", "Hair", "Eyes" }[selected]);
                 Undo.RecordObjects(editor.targets, "Change GZtoon Preview Profile");
                 foreach (Material item in editor.targets)
                 {
@@ -51,7 +52,9 @@ namespace GZToon.Preview.Editor
             if (current == 1)
                 Section("face", "脸部 SDF / Face SDF", () => Fields("_faceSDF", "_AoMask4", "_Vector4", "_GZFaceSDFMirrorUV", "_ShadowOffset", "_ShadowOffset1", "_FaceFrontDirWS", "_FaceRightDirWS", "_FaceUpDirWS"));
             if (current == 2)
-                Section("hair", "UV 高光 / Hair Highlight", () => Fields("_GZHairUVHighlightEnabled", "_SpecMask", "_SpecMaskRGBA", "_InvertSpecMask", "_HairHighlightUVST", "_GZHairUVControlEnabled", "_SpecMask_STUV", "_AnisotropicSize", "_AnisotropicOffset", "_AnisotropicRange1", "_HairHighlightColor"));
+                Section("hair", "头发 GGX 遮罩 / Hair GGX Mask", () => Fields("_GZHairUVHighlightEnabled", "_SpecMask", "_SpecMaskRGBA", "_InvertSpecMask", "_HairHighlightUVST", "_GZHairUVControlEnabled", "_SpecMask_STUV", "_AnisotropicSize", "_AnisotropicOffset"));
+            Section("highlights", "高光 / Highlights", () => Fields("_GZSpecularMask", "_GZSpecularRamp", "_GZSpecularRampStrength", "_GZSheenStrength", "_GZSheenColor", "_GZSheenRoughness", "_GZSheenMask"));
+            Section("matcap", "MatCap 叠加 / MatCap Overlay", () => Fields("_GZMatCapTex", "_GZMatCapStrength", "_GZMatCapTint", "_GZMatCapScale", "_GZMatCapMask"));
             Section("environment", "环境光与自发光 / Environment", () => Fields("_Indirectdiffusereflectionintensity", "_Indirectlightspecularintensity", "_EmissionColor"));
             Section("outline", "描边 / Outline", () => Fields("_GZOutlinePassEnabled", "_Thickness1", "_Color1189"));
             editor.EnableInstancingField();
@@ -93,6 +96,8 @@ namespace GZToon.Preview.Editor
             material.renderQueue = clipped ? (int)UnityEngine.Rendering.RenderQueue.AlphaTest : (int)UnityEngine.Rendering.RenderQueue.Geometry;
             if (!material.GetTexture("_RampLightingTex"))
                 material.SetTexture("_RampLightingTex", PreviewTools.LoadDefaultRamp());
+            if (!material.GetTexture("_GZSpecularRamp"))
+                material.SetTexture("_GZSpecularRamp", PreviewTools.LoadSpecularRamp());
         }
     }
 }
