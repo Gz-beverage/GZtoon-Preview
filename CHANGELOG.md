@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.1.0-preview.3
+
+- Basic Demo 增加八颗球体的材质对照场景。
+- README 和展示页增加完整版功能介绍、球体对照 GIF 和当前场景的皮肤渲染 GIF。
+
 ## 0.1.0-preview.2
 
 - 基础版提供 Base、Face、Hair、Eyes 四个材质入口。

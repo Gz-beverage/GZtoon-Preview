@@ -1,6 +1,6 @@
 {
   "name": "com.gztoon.preview",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "displayName": "GZtoon Basic",
   "description": "URP character shading with four profiles, single GGX and fabric sheen, view-space MatCap, diffuse and specular ramps, and native post-processing presets.",
   "unity": "6000.6",
@@ -11,7 +11,7 @@
   "documentationUrl": "https://github.com/Gz-beverage/GZtoon-Preview#readme",
   "repository": { "type": "git", "url": "https://github.com/Gz-beverage/GZtoon-Preview.git" },
   "samples": [
-    { "displayName": "Basic Demo", "description": "Generated material examples, a ready-to-open scene and a native URP Volume profile.", "path": "Samples~/BasicDemo" }
+    { "displayName": "Basic Demo", "description": "Character and material-sphere scenes with example materials and a native URP Volume profile.", "path": "Samples~/BasicDemo" }
   ],
   "keywords": ["shader", "toon", "urp", "ramp", "character"]
 }
