@@ -48,11 +48,9 @@
 
 ### 完整版球体渲染
 
-场景复制了同一个球体八次。镜头和球体固定，GIF 中主光左右扫动，闪粉球上的亮点也会移动、闪烁。八个球从左到右、从上到下依次展示漫反射 Ramp、各向异性 GGX、布料 Sheen、清漆、皮肤透光、边缘光、闪粉和自发光泛光。
+八颗球使用同一个网格，从左到右、从上到下依次展示漫反射 Ramp、各向异性 GGX、布料 Sheen、清漆、皮肤透光、边缘光、闪粉和自发光泛光。
 
-![GZtoon 完整版八颗球体的灯光扫描，闪粉球上的亮点随时间移动和闪烁](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Full-Spheres-Sparkle.gif)
-
-[球体渲染静帧](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Full-Spheres-Sparkle.jpg)
+![GZtoon 完整版八颗材质球的渲染对照](https://gz-beverage.github.io/GZtoon-Preview/media~/full-spheres.jpg)
 
 ### 当前场景的皮肤渲染
 
