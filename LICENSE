@@ -1,6 +1,21 @@
-MIT License
+GZtoon Basic Licensing
 
 Copyright (c) 2026 GZ007
+
+Shader code in Shaders/ — noncommercial use only
+Shaders/ 下的 GZtoon Shader 仅供非商业使用，禁止商用。
+
+Permission is granted, free of charge, to use, copy, modify, and distribute the
+GZtoon shader code in Shaders/ solely for noncommercial purposes. Commercial
+use of that code is prohibited unless the copyright holder gives separate
+written permission. Keep this copyright notice and these terms in copies
+of the shader code or substantial portions of it.
+
+Other GZtoon-owned contents — MIT License
+
+The MIT permission below applies to the GZtoon-owned code and assets outside
+Shaders/. Third-party materials are subject to their own terms, as described
+in Third Party Notices.md.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

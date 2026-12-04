@@ -246,7 +246,17 @@ main {
 
 .sphere-gallery img { width: 100%; height: auto; }
 
-.skin-gallery figure { max-width: 780px; }
+.skin-views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skin-views a { display: block; }
+
+@media (max-width: 680px) {
+  .skin-views { grid-template-columns: 1fr; }
+}
 
 .sphere-gallery figcaption {
   display: flex;

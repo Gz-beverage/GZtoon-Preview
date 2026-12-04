@@ -2,11 +2,13 @@
 
 适用于 Unity 6.6 / URP 17.6 的角色着色包。安装后可从 Base、Face、Hair、Eyes 四种材质入口开始。
 
+**Shader 禁止商用。** 本版 `Shaders/` 下的 GZtoon Shader 源码仅供非商业使用。其他自有内容及第三方素材的授权见[许可证](LICENSE)和[第三方声明](Third%20Party%20Notices.md)。既有发行标签按各自附带的许可证使用。
+
 ## 安装
 
 在 Unity Package Manager 选择 **Install package from git URL**，粘贴下面的地址。
 
-    https://github.com/Gz-beverage/GZtoon-Preview.git#v0.1.0-preview.3
+    https://github.com/Gz-beverage/GZtoon-Preview.git#v0.1.0-preview.4
 
 也可解压源码后，用 **Install package from disk** 选择包内的 package.json。通过包详情的 **Samples → Basic Demo → Import** 导入示例。新项目可选用示例内的 DemoPipeline；已有项目可使用 **Tools → GZtoon Preview → Install Outline on Current Renderer** 安装描边。
 
@@ -46,16 +48,18 @@
 
 ### 完整版球体渲染
 
-场景复制了同一个球体八次。镜头和球体固定，GIF 中主光左右扫动，便于观察高光和边缘响应。八个球从左到右、从上到下依次展示漫反射 Ramp、各向异性 GGX、布料 Sheen、清漆、皮肤透光、边缘光、闪粉和自发光泛光。
+场景复制了同一个球体八次。镜头和球体固定，GIF 中主光左右扫动，闪粉球上的亮点也会移动、闪烁。八个球从左到右、从上到下依次展示漫反射 Ramp、各向异性 GGX、布料 Sheen、清漆、皮肤透光、边缘光、闪粉和自发光泛光。
 
-![GZtoon 完整版八颗球体的灯光扫描](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.3/GZtoon-Full-Spheres.gif)
+![GZtoon 完整版八颗球体的灯光扫描，闪粉球上的亮点随时间移动和闪烁](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Full-Spheres-Sparkle.gif)
 
-[球体渲染静帧](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.3/GZtoon-Full-Spheres.jpg)
+[球体渲染静帧](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Full-Spheres-Sparkle.jpg)
 
 ### 当前场景的皮肤渲染
 
-近景取自当前 Unity `SampleScene` 的皮肤单独显示状态。固定镜头扫动主光，观察面颊和下颌的明暗过渡，以及皮肤材质随光向产生的变化。角色为《明日方舟：终末地》的洛茜，模型由茶叶味香皂制作，图像用于非商业渲染展示。
+两张原始渲染图来自 Unity `SampleScene` 的皮肤单独显示状态，分别展示正面与侧后视角。角色为《明日方舟：终末地》的洛茜，模型由茶叶味香皂制作，图像用于非商业渲染展示。
 
-![当前角色场景的皮肤近景，主光从一侧扫到另一侧](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.3/GZtoon-Current-Scene-Skin.gif)
+![正面皮肤渲染，展示面部明暗交界、锁骨和手臂](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Scene-Skin-Front.jpg)
 
-[皮肤渲染静帧](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.3/GZtoon-Current-Scene-Skin.jpg) · [反馈问题](https://github.com/Gz-beverage/GZtoon-Preview/issues) · [第三方声明](Third%20Party%20Notices.md) · [MIT License](LICENSE)
+![侧后皮肤渲染，展示后颈、肩背和手臂](https://github.com/Gz-beverage/GZtoon-Preview/releases/download/v0.1.0-preview.4/GZtoon-Scene-Skin-Rear.jpg)
+
+[反馈问题](https://github.com/Gz-beverage/GZtoon-Preview/issues) · [第三方声明](Third%20Party%20Notices.md) · [许可证](LICENSE)
